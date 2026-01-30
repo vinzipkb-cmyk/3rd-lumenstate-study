@@ -49,10 +49,11 @@ const TopSection = forwardRef(function TopSection({
       }}
       {...props}
     >
-      <LineGrid
-        container
-        gap={0}
-      >
+      <LineGrid borderEnd>
+        <LineGrid
+          container
+          gap={0}
+        >
         {/* Row 1: HeroSection - 왼쪽 (8/12) */}
         <Grid
           size={{ xs: 12, md: 8 }}
@@ -152,6 +153,7 @@ const TopSection = forwardRef(function TopSection({
             />
           </Grid>
         ))}
+        </LineGrid>
       </LineGrid>
     </Box>
   );
