@@ -42,7 +42,8 @@ const HeroSection = forwardRef(function HeroSection({
 
   return (
     <Box ref={sectionRef} sx={{ minHeight, ...sx }} {...props}>
-      <LineGrid container gap={0}>
+      <LineGrid borderEnd>
+        <LineGrid container gap={0}>
         {/* 왼쪽 컬럼: 타이틀 + 서브타이틀 (2:1 비율 중 2) */}
         <Grid
           size={{ xs: 12, md: 8 }}
@@ -59,7 +60,7 @@ const HeroSection = forwardRef(function HeroSection({
               containerRef={sectionRef}
               startInView
               ratio="16/9"
-              sx={{ objectFit: 'cover' }}
+              sx={{ objectFit: 'contain' }}
             />
           </Box>
 
@@ -115,10 +116,11 @@ const HeroSection = forwardRef(function HeroSection({
               containerRef={sectionRef}
               startInView
               ratio="9/16"
-              sx={{ objectFit: 'cover' }}
+              sx={{ objectFit: 'contain' }}
             />
           </Box>
         </Grid>
+        </LineGrid>
       </LineGrid>
     </Box>
   );
